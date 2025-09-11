@@ -112,13 +112,11 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 def main():
     app = Application.builder().token(TELEGRAM_TOKEN).build()
-
     app.add_handler(CommandHandler("start", start))
-    app.add_handler(CallbackQueryHandler(lang_button, pattern="^lang_")) 
-    app.add_handler(CallbackQueryHandler(button_handler))  
+    app.add_handler(CallbackQueryHandler(lang_button, pattern="^lang_"))
+    app.add_handler(CallbackQueryHandler(button_handler))
     app.add_handler(CommandHandler("model", choose_model))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, get_name))
-
     app.run_polling()
 
 if __name__ == "__main__":
